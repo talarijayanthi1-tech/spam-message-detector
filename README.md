@@ -20,3 +20,7 @@ dataset from the UCI Machine Learning Repository, put the file `SMSSpamCollectio
     venv\Scripts\python model.py
 
 This prints accuracy, precision and recall. Restart the app to use the new data.
+
+## Screenshots
+<img width="542" height="606" alt="spam,not spam" src="https://github.com/user-attachments/assets/c77209ae-ef3b-497c-b717-da3de17aa44c" />
+
