@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" action="{{ url_for('logout') }}" class="top">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <span>Hi, {{ session.username }}</span> <button>Logout</button>
+</form>
+<form method="post">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <textarea name="message" rows="5" maxlength="1000" placeholder="Paste a message here" required>{{ message }}</textarea>
+  <button>Check message</button>
+</form>
+{% if result %}
+<p class="result {{ 'spam' if result.label == 'Spam' else 'ham' }}">{{ result.label }} ({{ result.confidence }}% confidence)</p>
+{% endif %}
+<h2>History</h2>
+{% for r in rows %}
+<div class="item">
+  <strong class="{{ 'spam' if r.result == 'Spam' else 'ham' }}">{{ r.result }}</strong> · {{ r.created }}
+  <p>{{ r.message }}</p>
+</div>
+{% else %}
+<p>No messages checked yet.</p>
+{% endfor %}
+{% endblock %}
